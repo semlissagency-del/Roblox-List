@@ -10,25 +10,31 @@ const games = [
     url: "https://www.roblox.com/games/15700092825/Retro-Odyssey",
     categories: ["Obby"],
     players: 0,
-    rating: 88
+    rating: 88,
+    clicks: 0,
+    enabled: true
   },
 
   {
     title: "Adopt Me",
-    image: "https://tr.rbxcdn.com/180DAY-4f4f2b9866a0fbc240057268ddfb3864/768/432/Image/Webp/noFilter",
+    image: "https://www.roblox.com/asset-thumbnail/image?assetId=920587237&width=420&height=420&format=png",
     url: "https://www.roblox.com/games/920587237",
     categories: ["Adventure"],
     players: 10000,
-    rating: 95
+    rating: 95,
+    clicks: 0,
+    enabled: true
   },
 
   {
     title: "Brookhaven",
-    image: "https://m.media-amazon.com/images/M/MV5BNWIwZjJjNTMtZGQ2OS00MjdmLWE1NTEtNWMzZTNiY2IwZmU4XkEyXkFqcGc@._V1_.jpg",
+    image: "https://www.roblox.com/asset-thumbnail/image?assetId=4924922222&width=420&height=420&format=png",
     url: "https://www.roblox.com/games/4924922222",
     categories: ["Roleplay"],
     players: 5001,
-    rating: 90
+    rating: 90,
+    clicks: 0,
+    enabled: true
   },
 
   {
@@ -37,7 +43,9 @@ const games = [
     url: "https://www.roblox.com/games/1962086868",
     categories: ["Obby"],
     players: 2500,
-    rating: 85
+    rating: 85,
+    clicks: 0,
+    enabled: false
   },
 
   {
@@ -46,10 +54,64 @@ const games = [
     url: "https://www.roblox.com",
     categories: ["Roleplay", "Obby"],
     players: 5000,
-    rating: 90
+    rating: 90,
+    clicks: 0,
+    enabled: true
+  },
+
+  {
+    title: "Example Game 5",
+    image: "PASTE IMAGE URL HERE",
+    url: "https://www.roblox.com",
+    categories: ["Roleplay", "Obby"],
+    players: 5000,
+    rating: 90,
+    clicks: 0,
+    enabled: true
+  },
+
+  {
+    title: "Example Game 6",
+    image: "PASTE IMAGE URL HERE",
+    url: "https://www.roblox.com",
+    categories: ["Roleplay", "Obby"],
+    players: 5000,
+    rating: 90,
+    clicks: 0,
+    enabled: true
   }
 
 ];
+
+
+/* =========================================
+   SAVE AND LOAD CLICK COUNTS
+========================================= */
+
+function loadClickCounts() {
+
+  games.forEach(game => {
+
+    const savedClicks = localStorage.getItem(
+      "robloxlist_clicks_" + game.title
+    );
+
+    if (savedClicks !== null) {
+      game.clicks = Number(savedClicks);
+    }
+
+  });
+
+}
+
+function saveClickCount(game) {
+
+  localStorage.setItem(
+    "robloxlist_clicks_" + game.title,
+    game.clicks
+  );
+
+}
 
 
 /* =========================================
@@ -58,14 +120,21 @@ const games = [
 
 const gameList = document.getElementById("gameList");
 
-gameList.style.display = "grid";
+if (gameList) {
+  gameList.style.display = "grid";
+}
 
 
 function renderGames() {
 
+  if (!gameList) return;
+
   gameList.innerHTML = "";
 
   games.forEach(game => {
+
+    // Disabled games are hidden
+    if (game.enabled === false) return;
 
     const card = document.createElement("div");
 
@@ -86,13 +155,13 @@ function renderGames() {
       .join("");
 
     card.innerHTML = `
-<img
-  class="game-thumbnail"
-  src="${escapeHTML(game.image)}"
-  alt="${escapeHTML(game.title)}"
-  loading="lazy"
-  onerror="this.onerror=null; this.src='https://placehold.co/400x400/222222/ffffff?text=No+Image'"
->
+      <img
+        class="game-thumbnail"
+        src="${escapeHTML(game.image)}"
+        alt="${escapeHTML(game.title)}"
+        loading="lazy"
+        onerror="this.onerror=null; this.src='https://placehold.co/400x400/222222/ffffff?text=No+Image'"
+      >
 
       <div class="game-content">
 
@@ -115,6 +184,10 @@ function renderGames() {
 
         </div>
 
+        <div class="click-count">
+          ${Number(game.clicks).toLocaleString()} clicks
+        </div>
+
         <button class="play-button">
           ▶ Play Game
         </button>
@@ -122,14 +195,39 @@ function renderGames() {
       </div>
     `;
 
+    // Count clicks and update the display
+    function handleGameClick() {
+
+      game.clicks++;
+
+      saveClickCount(game);
+
+      const counter = card.querySelector(".click-count");
+
+      if (counter) {
+        counter.textContent =
+          game.clicks.toLocaleString() + " clicks";
+      }
+
+      openGame(game.url);
+
+    }
+
     card.querySelector(".play-button")
       .addEventListener("click", event => {
+
         event.stopPropagation();
-        openGame(game.url);
+
+        handleGameClick();
+
       });
 
-    card.addEventListener("click", () => {
-      openGame(game.url);
+    card.addEventListener("click", event => {
+
+      if (event.target.closest("button")) return;
+
+      handleGameClick();
+
     });
 
     gameList.appendChild(card);
@@ -161,9 +259,7 @@ function applyFilters() {
   const categorySelect =
     document.getElementById("category");
 
-  if (!searchBox || !categorySelect) {
-    return;
-  }
+  if (!searchBox || !categorySelect) return;
 
   const search =
     searchBox.value.trim().toLowerCase();
@@ -176,8 +272,7 @@ function applyFilters() {
 
   cards.forEach(card => {
 
-    const name =
-      card.dataset.name || "";
+    const name = card.dataset.name || "";
 
     const categories =
       JSON.parse(card.dataset.categories || "[]");
@@ -253,6 +348,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (categorySelect) {
     categorySelect.addEventListener("change", applyFilters);
   }
+
+  loadClickCounts();
 
   renderGames();
 

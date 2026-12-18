@@ -46,7 +46,7 @@ const games = [
     players: 2500,
     rating: 85,
     clicks: 0,
-    enabled: false
+    enabled: true
   },
 
   {
@@ -57,7 +57,7 @@ const games = [
     players: 5000,
     rating: 90,
     clicks: 0,
-    enabled: true
+    enabled: false
   },
 
   {
@@ -68,7 +68,7 @@ const games = [
     players: 5000,
     rating: 90,
     clicks: 0,
-    enabled: true
+    enabled: false
   },
 
   {
@@ -79,7 +79,7 @@ const games = [
     players: 5000,
     rating: 90,
     clicks: 0,
-    enabled: true
+    enabled: false
   }
 
 ];

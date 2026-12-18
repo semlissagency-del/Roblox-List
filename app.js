@@ -5,12 +5,12 @@
 const games = [
 
   {
-    title: "Example",
-    image: "PASTE IMAGE URL HERE",
-    url: "https://www.roblox.com/games/4924922222",
-    categories: ["Roleplay"],
-    players: 5000,
-    rating: 90
+    title: "Retro-Odyssey",
+    image: "https://tr.rbxcdn.com/180DAY-0da77aca5b198b83b9f2e5cc4c1ebd7d/768/432/Image/Webp/noFilter",
+    url: "https://www.roblox.com/games/15700092825/Retro-Odyssey",
+    categories: ["Obby"],
+    players: 0,
+    rating: 88
   },
 
   {

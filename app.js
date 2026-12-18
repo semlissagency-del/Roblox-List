@@ -1,3 +1,4 @@
+
 /* =========================================
    ROBLOXLIST - GAME DATABASE
 ========================================= */
@@ -133,7 +134,7 @@ function renderGames() {
 
   games.forEach(game => {
 
-    // Disabled games are hidden
+    // Hide disabled games
     if (game.enabled === false) return;
 
     const card = document.createElement("div");
@@ -184,10 +185,6 @@ function renderGames() {
 
         </div>
 
-        <div class="click-count">
-          ${Number(game.clicks).toLocaleString()} clicks
-        </div>
-
         <button class="play-button">
           ▶ Play Game
         </button>
@@ -195,23 +192,21 @@ function renderGames() {
       </div>
     `;
 
-    // Count clicks and update the display
+
+    /* =====================================
+       COUNT GAME CLICKS
+    ===================================== */
+
     function handleGameClick() {
 
       game.clicks++;
 
       saveClickCount(game);
 
-      const counter = card.querySelector(".click-count");
-
-      if (counter) {
-        counter.textContent =
-          game.clicks.toLocaleString() + " clicks";
-      }
-
       openGame(game.url);
 
     }
+
 
     card.querySelector(".play-button")
       .addEventListener("click", event => {
@@ -222,6 +217,7 @@ function renderGames() {
 
       });
 
+
     card.addEventListener("click", event => {
 
       if (event.target.closest("button")) return;
@@ -229,6 +225,7 @@ function renderGames() {
       handleGameClick();
 
     });
+
 
     gameList.appendChild(card);
 

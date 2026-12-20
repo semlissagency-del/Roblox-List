@@ -17,9 +17,9 @@ const games = [
   },
 
   {
-    title: "Adopt Me",
-    image: "https://www.roblox.com/asset-thumbnail/image?assetId=920587237&width=420&height=420&format=png",
-    url: "https://www.roblox.com/games/920587237",
+    title: "League-27",
+    image: "https://tr.rbxcdn.com/180DAY-d3ce785107feb719e4524b57f0692a7d/768/432/Image/Webp/noFilter",
+    url: "https://www.roblox.com/games/105825682723285/League-27",
     categories: ["Adventure"],
     players: 10000,
     rating: 95,

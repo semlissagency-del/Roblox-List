@@ -28,19 +28,30 @@ const games = [
   },
 
   {
-    title: "Brookhaven",
-    image: "https://www.roblox.com/asset-thumbnail/image?assetId=4924922222&width=420&height=420&format=png",
-    url: "https://www.roblox.com/games/4924922222",
+    title: "Punch-legends-2X-strength",
+    image: "https://tr.rbxcdn.com/180DAY-835f171e985bae91579e04fe2aba5993/256/256/Image/Webp/noFilter",
+    url: "https://www.roblox.com/games/133589111937516/Punch-legends-2X-strength",
     categories: ["Roleplay"],
-    players: 5001,
-    rating: 90,
+    players: 0,
+    rating: 0,
+    clicks: 0,
+    enabled: true
+  },
+
+    {
+    title: "Elf-Revolution-Tycoon",
+    image: "https://tr.rbxcdn.com/180DAY-498f005e4978fc2d64d5af80650fc6ad/256/256/Image/Webp/noFilter",
+    url: "https://www.roblox.com/games/119367321025086/Elf-Revolution-Tycoon",
+    categories: ["Roleplay", "Obby"],
+    players: 0,
+    rating: 100,
     clicks: 0,
     enabled: true
   },
 
   {
     title: "Tower Of Hell",
-    image: "https://static.wikia.nocookie.net/tower-of-hell/images/e/e6/MainGameIcon.png/revision/latest?cb=20220722053414",
+    image: "",
     url: "https://www.roblox.com/games/1962086868",
     categories: ["Obby"],
     players: 2500,
@@ -49,16 +60,6 @@ const games = [
     enabled: true
   },
 
-  {
-    title: "Example Game 4",
-    image: "PASTE IMAGE URL HERE",
-    url: "https://www.roblox.com",
-    categories: ["Roleplay", "Obby"],
-    players: 5000,
-    rating: 90,
-    clicks: 0,
-    enabled: false
-  },
 
   {
     title: "Example Game 5",
